@@ -29,7 +29,7 @@
       <div class="fields">
         <label class="field">
           <span>Your CGPA</span>
-          <input id="cgpa" type="number" min="0" max="4" step="any" value="3.50" inputmode="decimal">
+          <input id="cgpa" type="number" min="0" max="4" step="any" placeholder="e.g. 3.50" inputmode="decimal">
           <small id="cgpa-help">Enter a value from 0 to 4.</small>
         </label>
         <label class="field">
@@ -59,6 +59,11 @@
           <input type="radio" name="method" value="custom">
           <span class="method-icon">ƒx</span><strong>Custom formula</strong>
           <small>Set multiplier and offset</small>
+        </label>
+        <label class="method" data-method="german">
+          <input type="radio" name="method" value="german">
+          <span class="method-icon">DE</span><strong>German grade</strong>
+          <small>Modified Bavarian formula</small>
         </label>
       </div>
 
@@ -91,13 +96,22 @@
         <p class="hint">Formula: percentage = CGPA × multiplier + offset. Example only: on a 4.0 scale, multiplier 25 and offset 0 gives CGPA × 25.</p>
       </div>
 
+      <div id="german-panel" class="extra-panel hidden">
+        <label class="field">
+          <span>Minimum passing CGPA</span>
+          <input id="german-min" type="number" min="0" step="any" placeholder="e.g. 2.0" inputmode="decimal">
+          <small>The lowest passing grade on your scale. Check your transcript's grading table.</small>
+        </label>
+        <p class="hint">Formula: German grade = 1 + 3 × (max CGPA − your CGPA) ÷ (max CGPA − minimum passing CGPA). 1.0 is the best German grade and 4.0 is the lowest pass. The result is cut after one decimal, not rounded. German universities may use their own conversion, so confirm with them.</p>
+      </div>
+
       <div class="result" aria-live="polite">
         <div>
-          <div class="result-label">YOUR CONVERTED PERCENTAGE</div>
-          <div class="result-number" id="result">87.50<span>%</span></div>
-          <p id="result-note">General estimate — not an official equivalence.</p>
+          <div class="result-label" id="result-label">YOUR CONVERTED PERCENTAGE</div>
+          <div class="result-number" id="result">—<span>%</span></div>
+          <p id="result-note">Enter your CGPA to see the result.</p>
         </div>
-        <div class="result-symbol">%</div>
+        <div class="result-symbol" id="result-symbol">%</div>
       </div>
       <div id="error" class="error" role="alert"></div>
       <div class="result-actions">
