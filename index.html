@@ -17,18 +17,32 @@
     <section class="intro">
       <div class="eyebrow">STUDENT TOOLKIT</div>
       <h1>Make your CGPA<br><span>make sense.</span></h1>
-      <p>Convert your CGPA into an estimated percentage, use a university profile, or create your own formula.</p>
+      <p>Convert your CGPA into an estimated percentage (or back), use a university profile, or create your own formula.</p>
     </section>
 
     <section class="calculator card" aria-labelledby="calc-title">
       <div class="section-head">
-        <div><div class="eyebrow">CONVERTER</div><h2 id="calc-title">Calculate your percentage</h2></div>
+        <div><div class="eyebrow">CONVERTER</div><h2 id="calc-title">Convert your grade</h2></div>
         <span class="live-pill"><i></i> Instant result</span>
       </div>
 
-      <div class="fields">
+      <div class="mode-label">Direction</div>
+      <div class="method-grid">
+        <label class="method active" data-dir="forward">
+          <input type="radio" name="direction" value="forward" checked>
+          <span class="method-icon">→</span><strong>CGPA to percentage</strong>
+          <small>Or to a German grade</small>
+        </label>
+        <label class="method" data-dir="reverse">
+          <input type="radio" name="direction" value="reverse">
+          <span class="method-icon">←</span><strong>Percentage to CGPA</strong>
+          <small>Go the other way</small>
+        </label>
+      </div>
+
+      <div class="fields" style="margin-top:20px">
         <label class="field">
-          <span>Your CGPA</span>
+          <span id="cgpa-label">Your CGPA</span>
           <input id="cgpa" type="number" min="0" max="4" step="any" placeholder="e.g. 3.50" inputmode="decimal">
           <small id="cgpa-help">Enter a value from 0 to 4.</small>
         </label>
@@ -36,10 +50,19 @@
           <span>CGPA scale</span>
           <select id="scale">
             <option value="4" selected>4.0 scale</option>
+            <option value="4.3">4.3 scale</option>
             <option value="5">5.0 scale</option>
+            <option value="7">7.0 scale</option>
             <option value="10">10.0 scale</option>
+            <option value="12">12.0 scale</option>
+            <option value="other">Other (type your own)</option>
           </select>
           <small>Choose the maximum CGPA.</small>
+        </label>
+        <label class="field hidden" id="custom-scale-field">
+          <span>Your maximum CGPA</span>
+          <input id="custom-scale" type="number" min="0" max="100" step="any" placeholder="e.g. 6" inputmode="decimal">
+          <small>The highest possible CGPA in your system.</small>
         </label>
       </div>
 
@@ -122,7 +145,7 @@
 
     <section class="info-grid">
       <article class="info-card">
-        <div class="info-icon">01</div><h3>Choose your scale</h3><p>Select the maximum CGPA used by your grading system: 4, 5, or 10.</p>
+        <div class="info-icon">01</div><h3>Choose your scale</h3><p>Select the maximum CGPA used by your grading system, or type your own.</p>
       </article>
       <article class="info-card">
         <div class="info-icon">02</div><h3>Select a method</h3><p>Use a general estimate, a saved university rule, or a custom formula.</p>
