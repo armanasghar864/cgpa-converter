@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CGPA Converter — convert CGPA using general, university-specific, or custom formulas.">
+  <title>CGPA Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CGPA Converter home"><span class="brand-mark">C</span> CGPA Converter</a>
+    <span class="top-note">A simple grade conversion tool</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">STUDENT TOOLKIT</div>
+      <h1>Make your CGPA<br><span>make sense.</span></h1>
+      <p>Convert your CGPA into an estimated percentage, use a university profile, or create your own formula.</p>
+    </section>
+
+    <section class="calculator card" aria-labelledby="calc-title">
+      <div class="section-head">
+        <div><div class="eyebrow">CONVERTER</div><h2 id="calc-title">Calculate your percentage</h2></div>
+        <span class="live-pill"><i></i> Instant result</span>
+      </div>
+
+      <div class="fields">
+        <label class="field">
+          <span>Your CGPA</span>
+          <input id="cgpa" type="number" min="0" max="4" step="any" value="3.50" inputmode="decimal">
+          <small id="cgpa-help">Enter a value from 0 to 4.</small>
+        </label>
+        <label class="field">
+          <span>CGPA scale</span>
+          <select id="scale">
+            <option value="4" selected>4.0 scale</option>
+            <option value="5">5.0 scale</option>
+            <option value="10">10.0 scale</option>
+          </select>
+          <small>Choose the maximum CGPA.</small>
+        </label>
+      </div>
+
+      <div class="mode-label">Conversion method</div>
+      <div class="method-grid">
+        <label class="method active" data-method="general">
+          <input type="radio" name="method" value="general" checked>
+          <span class="method-icon">↗</span><strong>General estimate</strong>
+          <small>CGPA ÷ scale × 100</small>
+        </label>
+        <label class="method" data-method="university">
+          <input type="radio" name="method" value="university">
+          <span class="method-icon">⌂</span><strong>University profile</strong>
+          <small>Use a saved institution rule</small>
+        </label>
+        <label class="method" data-method="custom">
+          <input type="radio" name="method" value="custom">
+          <span class="method-icon">ƒx</span><strong>Custom formula</strong>
+          <small>Set multiplier and offset</small>
+        </label>
+      </div>
+
+      <div id="university-panel" class="extra-panel hidden">
+        <label class="field">
+          <span>Saved university profile</span>
+          <select id="profile-select"></select>
+          <small>Only use a profile after checking the rule with your university.</small>
+        </label>
+        <div class="profile-actions">
+          <button class="text-button" id="add-profile" type="button">＋ Add university profile</button>
+          <button class="text-button danger-text" id="delete-profile" type="button">Delete selected</button>
+        </div>
+        <div id="profile-form" class="profile-form hidden">
+          <label class="field"><span>University / profile name</span><input id="profile-name" type="text" maxlength="70" placeholder="e.g. My University"></label>
+          <div class="fields compact">
+            <label class="field"><span>Multiplier</span><input id="profile-mult" type="number" step="any" value="25"></label>
+            <label class="field"><span>Offset</span><input id="profile-offset" type="number" step="any" value="0"></label>
+          </div>
+          <p class="hint">Formula: percentage = CGPA × multiplier + offset. Enter values from an official university source.</p>
+          <button class="small-primary" id="save-profile" type="button">Save profile</button>
+        </div>
+      </div>
+
+      <div id="custom-panel" class="extra-panel hidden">
+        <div class="fields compact">
+          <label class="field"><span>Multiplier</span><input id="custom-mult" type="number" step="any" value="25"></label>
+          <label class="field"><span>Offset</span><input id="custom-offset" type="number" step="any" value="0"></label>
+        </div>
+        <p class="hint">Formula: percentage = CGPA × multiplier + offset. Example only: on a 4.0 scale, multiplier 25 and offset 0 gives CGPA × 25.</p>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div>
+          <div class="result-label">YOUR CONVERTED PERCENTAGE</div>
+          <div class="result-number" id="result">87.50<span>%</span></div>
+          <p id="result-note">General estimate — not an official equivalence.</p>
+        </div>
+        <div class="result-symbol">%</div>
+      </div>
+      <div id="error" class="error" role="alert"></div>
+      <div class="result-actions">
+        <button class="primary-button" id="copy-result" type="button">Copy result</button>
+        <button class="secondary-button" id="reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <div class="info-icon">01</div><h3>Choose your scale</h3><p>Select the maximum CGPA used by your grading system: 4, 5, or 10.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">02</div><h3>Select a method</h3><p>Use a general estimate, a saved university rule, or a custom formula.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">03</div><h3>Check the result</h3><p>Confirm the applicable conversion policy with your university before official use.</p>
+      </article>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Important note</strong>
+      <p>This calculator does not certify academic equivalence. A simple proportional calculation may not match your institution's official policy. University profiles are entered by the user and are not independently verified by this website.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> CGPA Converter · Made for students</footer>
+  <script src="script.js"></script>
+</body>
+</html>
