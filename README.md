@@ -1,38 +1,35 @@
 # CGPA Converter
 
-A lightweight, responsive CGPA-to-percentage calculator built with plain HTML, CSS and JavaScript. No build tools or paid services are required.
+A simple tool that converts a CGPA into an estimated percentage or a German grade.
+
+**Live site:** https://armanasghar864.github.io/cgpa-converter/
 
 ## Features
-- 4.0, 5.0 and 10.0 CGPA scales
-- General proportional estimate: `(CGPA / scale) × 100`
-- User-created university profiles
-- Custom formula: `percentage = CGPA × multiplier + offset`
-- Instant results, validation, and copy result
-- Responsive layout and local browser storage for profiles
 
-## Important accuracy note
-The general method is only a mathematical estimate. Universities and credential evaluators may use different conversion rules. This project does not include a directory of verified university policies. Add a university profile only after confirming its exact formula from an official university source. Profiles are stored in the visitor's browser and are not shared between devices.
+- Supports 4.0, 5.0 and 10.0 CGPA scales
+- **General estimate:** CGPA ÷ scale × 100
+- **University profile:** save your own university's rule (multiplier and offset)
+- **Custom formula:** percentage = CGPA × multiplier + offset
+- **German grade:** modified Bavarian formula, result cut after one decimal
+- Copy the result with one tap
+- Works on phones and computers, no sign-up
 
-## Run locally
-1. Download or unzip the project.
-2. Open `index.html` in a modern browser.
-3. No installation is required.
+## German grade formula
 
-## Publish free with GitHub Pages
-1. Sign in at https://github.com/ and create a new **public** repository, for example `cgpa-converter`.
-2. Upload `index.html`, `style.css`, `script.js`, and this `README.md` to the repository's root.
-3. Open the repository's **Settings** → **Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then save.
-6. Wait for GitHub Pages to publish the site. The Pages screen will show the live website address.
-7. Open that address and test the converter on both desktop and mobile.
+German grade = 1 + 3 × (max CGPA − your CGPA) ÷ (max CGPA − minimum passing CGPA)
 
-## Change the website
-Edit the files directly on GitHub (open a file, choose the pencil icon, make changes, and commit), or edit them on your computer and upload the updated files.
+1.0 is the best German grade and 4.0 is the lowest pass.
 
-## Formula examples
-- General estimate on a 4.0 scale: multiplier 25, offset 0.
-- General estimate on a 5.0 scale: multiplier 20, offset 0.
-- General estimate on a 10.0 scale: multiplier 10, offset 0.
+## Important
 
-These are proportional estimates, not universal academic conversion policies.
+This tool gives estimates only. It does not certify academic equivalence. Universities may use their own conversion rules, so always confirm with your university. Saved university profiles are entered by the user and are not verified.
+
+## Files
+
+- `index.html`: page structure
+- `style.css`: design
+- `script.js`: calculation logic
+
+## License
+
+Free to use for learning and personal projects.
