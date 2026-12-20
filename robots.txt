@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://armanasghar864.github.io/cgpa-converter/sitemap.xml

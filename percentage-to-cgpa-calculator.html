@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Percentage to CGPA Calculator (Any Scale) | CGPA Converter</title>
+  <meta name="description" content="Convert a percentage to CGPA on a 4.0, 5.0, 10-point or custom scale. Free calculator with a quick table and the CBSE 9.5 method.">
+  <link rel="canonical" href="https://armanasghar864.github.io/cgpa-converter/percentage-to-cgpa-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage to CGPA Calculator (Any Scale) | CGPA Converter">
+  <meta property="og:description" content="Convert a percentage to CGPA on a 4.0, 5.0, 10-point or custom scale. Free calculator with a quick table and the CBSE 9.5 method.">
+  <meta property="og:url" content="https://armanasghar864.github.io/cgpa-converter/percentage-to-cgpa-calculator.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article{margin-top:18px;line-height:1.7;font-size:15px}
+    .article h2{font:700 20px Manrope,sans-serif;margin:26px 0 8px}
+    .article h2:first-child{margin-top:0}
+    .article h3{font:700 15px Manrope,sans-serif;margin:18px 0 6px}
+    .article p,.article li{color:#3c4963}
+    .article table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+    .article th,.article td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+    .article th{color:var(--muted);font-size:12px}
+    .article a,footer a{color:var(--blue)}
+    .formula{background:#f5f7ff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="CGPA Converter home"><span class="brand-mark">C</span> CGPA Converter</a>
+    <span class="top-note">A simple grade conversion tool</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">PERCENTAGE TO CGPA</div>
+      <h1>Percentage to CGPA<br><span>calculator.</span></h1>
+      <p>Tap "Percentage to CGPA" in the calculator, choose your scale and enter your percentage.</p>
+    </section>
+
+    <div id="calc-slot"></div>
+    <noscript><section class="card"><p>Please turn on JavaScript to use the calculator, or <a href="index.html">open the converter</a>.</p></section></noscript>
+
+    <article class="card article">
+      <h2>How the simple estimate works</h2>
+      <p>Divide your percentage by 100, then multiply by the maximum CGPA of your scale.</p>
+      <p class="formula">CGPA = Percentage ÷ 100 × maximum CGPA</p>
+      <p>For example, 85% on a 10-point scale is 8.5, and 75% on a 4.0 scale is 3.0. This is an estimate, not an official equivalence.</p>
+
+      <h2>Quick table (simple estimate)</h2>
+      <table>
+        <thead><tr><th>Percentage</th><th>4.0 scale</th><th>5.0 scale</th><th>10.0 scale</th></tr></thead>
+        <tbody>
+          <tr><td>90%</td><td>3.6</td><td>4.5</td><td>9.0</td></tr>
+          <tr><td>80%</td><td>3.2</td><td>4.0</td><td>8.0</td></tr>
+          <tr><td>70%</td><td>2.8</td><td>3.5</td><td>7.0</td></tr>
+          <tr><td>60%</td><td>2.4</td><td>3.0</td><td>6.0</td></tr>
+          <tr><td>50%</td><td>2.0</td><td>2.5</td><td>5.0</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Using your own rule</h2>
+      <p>If your board or university gives a formula like percentage = CGPA × multiplier + offset, choose "Custom formula" and enter the multiplier and offset. The calculator reverses it for you. For the CBSE 9.5 method, divide the percentage by 9.5, so 73% is about 7.7. See <a href="cgpa-to-percentage-india.html">CGPA to percentage in India</a>.</p>
+
+      <h2>Common questions</h2>
+      <h3>Is the result official?</h3>
+      <p>No. Universities and employers may use their own tables, so confirm the rule that applies to you.</p>
+      <h3>How do I convert CGPA to percentage instead?</h3>
+      <p>Use the <a href="cgpa-to-percentage-calculator.html">CGPA to percentage calculator</a>.</p>
+    </article>
+
+    <section class="disclaimer">
+      <strong>Important note</strong>
+      <p>This calculator does not certify academic equivalence. A simple proportional calculation may not match your institution's official policy. Confirm the applicable conversion with your university before official use.</p>
+    </section>
+  </main>
+
+  <footer><p style="margin:0 0 8px;line-height:2"><a href="index.html">Home</a> · <a href="cgpa-to-percentage-calculator.html">Any scale</a> · <a href="cgpa-to-percentage-pakistan.html">Pakistan</a> · <a href="cgpa-to-percentage-india.html">India</a> · <a href="german-grade-converter.html">German grade</a> · <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>© <span id="year"></span> CGPA Converter · Made for students</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="embed.js"></script>
+</body>
+</html>

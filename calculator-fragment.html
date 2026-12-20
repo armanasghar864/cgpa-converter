@@ -1,0 +1,122 @@
+<section class="calculator card" aria-labelledby="calc-title">
+      <div class="section-head">
+        <div><div class="eyebrow">CONVERTER</div><h2 id="calc-title">Convert your grade</h2></div>
+        <span class="live-pill"><i></i> Instant result</span>
+      </div>
+
+      <div class="mode-label">Direction</div>
+      <div class="method-grid">
+        <label class="method active" data-dir="forward">
+          <input type="radio" name="direction" value="forward" checked>
+          <span class="method-icon">→</span><strong>CGPA to percentage</strong>
+          <small>Or to a German grade</small>
+        </label>
+        <label class="method" data-dir="reverse">
+          <input type="radio" name="direction" value="reverse">
+          <span class="method-icon">←</span><strong>Percentage to CGPA</strong>
+          <small>Go the other way</small>
+        </label>
+      </div>
+
+      <div class="fields" style="margin-top:20px">
+        <label class="field">
+          <span id="cgpa-label">Your CGPA</span>
+          <input id="cgpa" type="number" min="0" max="4" step="any" placeholder="e.g. 3.50" inputmode="decimal">
+          <small id="cgpa-help">Enter a value from 0 to 4.</small>
+        </label>
+        <label class="field">
+          <span>CGPA scale</span>
+          <select id="scale">
+            <option value="4" selected>4.0 scale</option>
+            <option value="4.3">4.3 scale</option>
+            <option value="5">5.0 scale</option>
+            <option value="7">7.0 scale</option>
+            <option value="10">10.0 scale</option>
+            <option value="12">12.0 scale</option>
+            <option value="other">Other (type your own)</option>
+          </select>
+          <small>Choose the maximum CGPA.</small>
+        </label>
+        <label class="field hidden" id="custom-scale-field">
+          <span>Your maximum CGPA</span>
+          <input id="custom-scale" type="number" min="0" max="100" step="any" placeholder="e.g. 6" inputmode="decimal">
+          <small>The highest possible CGPA in your system.</small>
+        </label>
+      </div>
+
+      <div class="mode-label">Conversion method</div>
+      <div class="method-grid">
+        <label class="method active" data-method="general">
+          <input type="radio" name="method" value="general" checked>
+          <span class="method-icon">↗</span><strong>General estimate</strong>
+          <small>CGPA ÷ scale × 100</small>
+        </label>
+        <label class="method" data-method="university">
+          <input type="radio" name="method" value="university">
+          <span class="method-icon">⌂</span><strong>University profile</strong>
+          <small>Use a saved institution rule</small>
+        </label>
+        <label class="method" data-method="custom">
+          <input type="radio" name="method" value="custom">
+          <span class="method-icon">ƒx</span><strong>Custom formula</strong>
+          <small>Set multiplier and offset</small>
+        </label>
+        <label class="method" data-method="german">
+          <input type="radio" name="method" value="german">
+          <span class="method-icon">DE</span><strong>German grade</strong>
+          <small>Modified Bavarian formula</small>
+        </label>
+      </div>
+
+      <div id="university-panel" class="extra-panel hidden">
+        <label class="field">
+          <span>Saved university profile</span>
+          <select id="profile-select"></select>
+          <small>Only use a profile after checking the rule with your university.</small>
+        </label>
+        <div class="profile-actions">
+          <button class="text-button" id="add-profile" type="button">＋ Add university profile</button>
+          <button class="text-button danger-text" id="delete-profile" type="button">Delete selected</button>
+        </div>
+        <div id="profile-form" class="profile-form hidden">
+          <label class="field"><span>University / profile name</span><input id="profile-name" type="text" maxlength="70" placeholder="e.g. My University"></label>
+          <div class="fields compact">
+            <label class="field"><span>Multiplier</span><input id="profile-mult" type="number" step="any" value="25"></label>
+            <label class="field"><span>Offset</span><input id="profile-offset" type="number" step="any" value="0"></label>
+          </div>
+          <p class="hint">Formula: percentage = CGPA × multiplier + offset. Enter values from an official university source.</p>
+          <button class="small-primary" id="save-profile" type="button">Save profile</button>
+        </div>
+      </div>
+
+      <div id="custom-panel" class="extra-panel hidden">
+        <div class="fields compact">
+          <label class="field"><span>Multiplier</span><input id="custom-mult" type="number" step="any" value="25"></label>
+          <label class="field"><span>Offset</span><input id="custom-offset" type="number" step="any" value="0"></label>
+        </div>
+        <p class="hint">Formula: percentage = CGPA × multiplier + offset. Example only: on a 4.0 scale, multiplier 25 and offset 0 gives CGPA × 25.</p>
+      </div>
+
+      <div id="german-panel" class="extra-panel hidden">
+        <label class="field">
+          <span>Minimum passing CGPA</span>
+          <input id="german-min" type="number" min="0" step="any" placeholder="e.g. 2.0" inputmode="decimal">
+          <small>The lowest passing grade on your scale. Check your transcript's grading table.</small>
+        </label>
+        <p class="hint">Formula: German grade = 1 + 3 × (max CGPA − your CGPA) ÷ (max CGPA − minimum passing CGPA). 1.0 is the best German grade and 4.0 is the lowest pass. This tool cuts the result after one decimal, but some universities round it instead. German universities may use their own conversion, so confirm with them.</p>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div>
+          <div class="result-label" id="result-label">YOUR CONVERTED PERCENTAGE</div>
+          <div class="result-number" id="result">—<span>%</span></div>
+          <p id="result-note">Enter your CGPA to see the result.</p>
+        </div>
+        <div class="result-symbol" id="result-symbol">%</div>
+      </div>
+      <div id="error" class="error" role="alert"></div>
+      <div class="result-actions">
+        <button class="primary-button" id="copy-result" type="button">Copy result</button>
+        <button class="secondary-button" id="reset" type="button">Reset</button>
+      </div>
+    </section>

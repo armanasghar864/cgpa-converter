@@ -57,7 +57,10 @@ function calculate(){
     const grade=1+3*(max-value)/(max-min);
     const truncated=Math.floor(grade*10+1e-9)/10; // cut after one decimal place, not rounded
     result.innerHTML=`${truncated.toFixed(1)}<span>${unit}</span>`;
-    note.textContent='Modified Bavarian formula — an estimate, not an official conversion.';
+    const rounded=Math.round(grade*10+1e-9)/10;
+    note.textContent = rounded!==truncated
+      ? `Modified Bavarian formula. This tool cuts the second decimal; if your university rounds instead, it is ${rounded.toFixed(1)}. An estimate, not official.`
+      : 'Modified Bavarian formula — an estimate, not an official conversion.';
     return;
   }
 

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGPA to German Grade (Modified Bavarian Formula) | CGPA Converter</title>
+  <meta name="description" content="Convert your CGPA to a German grade with the modified Bavarian formula. Worked examples, a table, and how to find your minimum passing grade.">
+  <link rel="canonical" href="https://armanasghar864.github.io/cgpa-converter/german-grade-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CGPA to German Grade (Modified Bavarian Formula) | CGPA Converter">
+  <meta property="og:description" content="Convert your CGPA to a German grade with the modified Bavarian formula. Worked examples, a table, and how to find your minimum passing grade.">
+  <meta property="og:url" content="https://armanasghar864.github.io/cgpa-converter/german-grade-converter.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .article{margin-top:18px;line-height:1.7;font-size:15px}
+    .article h2{font:700 20px Manrope,sans-serif;margin:26px 0 8px}
+    .article h2:first-child{margin-top:0}
+    .article h3{font:700 15px Manrope,sans-serif;margin:18px 0 6px}
+    .article p,.article li{color:#3c4963}
+    .article table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+    .article th,.article td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+    .article th{color:var(--muted);font-size:12px}
+    .article a,footer a{color:var(--blue)}
+    .formula{background:#f5f7ff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="CGPA Converter home"><span class="brand-mark">C</span> CGPA Converter</a>
+    <span class="top-note">A simple grade conversion tool</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">GERMANY</div>
+      <h1>CGPA to<br><span>German grade.</span></h1>
+      <p>Estimate your grade on the German scale, where 1.0 is the best and 4.0 is the lowest pass.</p>
+    </section>
+
+    <div id="calc-slot"></div>
+    <noscript><section class="card"><p>Please turn on JavaScript to use the calculator, or <a href="index.html">open the converter</a>.</p></section></noscript>
+
+    <article class="card article">
+      <h2>The modified Bavarian formula</h2>
+      <p>Many German universities use the modified Bavarian formula to compare grades from other countries. It needs three numbers from your own grading system.</p>
+      <p class="formula">German grade = 1 + 3 × (Nmax − Nd) ÷ (Nmax − Nmin)</p>
+      <ul>
+        <li><strong>Nmax:</strong> the best possible grade in your system (for example 4.0).</li>
+        <li><strong>Nmin:</strong> the lowest passing grade in your system.</li>
+        <li><strong>Nd:</strong> your own grade (your CGPA).</li>
+      </ul>
+
+      <h2>Worked example</h2>
+      <p>Your CGPA is 3.5 on a 4.0 scale, and the lowest passing CGPA is 2.0.</p>
+      <p>1 + 3 × (4.0 − 3.5) ÷ (4.0 − 2.0) = 1 + 3 × 0.5 ÷ 2 = <strong>1.75</strong></p>
+      <p>If the second decimal is cut off, the grade is 1.7. If it is rounded, the grade is 1.8.</p>
+
+      <h2>Example table (4.0 scale, minimum passing CGPA 2.0)</h2>
+      <table>
+        <thead><tr><th>CGPA</th><th>Exact result</th><th>Cut off</th><th>Rounded</th></tr></thead>
+        <tbody>
+          <tr><td>4.0</td><td>1.00</td><td>1.0</td><td>1.0</td></tr>
+          <tr><td>3.7</td><td>1.45</td><td>1.4</td><td>1.5</td></tr>
+          <tr><td>3.5</td><td>1.75</td><td>1.7</td><td>1.8</td></tr>
+          <tr><td>3.0</td><td>2.50</td><td>2.5</td><td>2.5</td></tr>
+          <tr><td>2.5</td><td>3.25</td><td>3.2</td><td>3.3</td></tr>
+          <tr><td>2.0</td><td>4.00</td><td>4.0</td><td>4.0</td></tr>
+        </tbody>
+      </table>
+      <p>Sources differ on whether the second decimal is cut off or rounded. The calculator shows the cut-off value and mentions the rounded one when it differs.</p>
+
+      <h2>What the German grades mean</h2>
+      <table>
+        <thead><tr><th>Grade</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>1.0 – 1.5</td><td>Very good</td></tr>
+          <tr><td>1.6 – 2.5</td><td>Good</td></tr>
+          <tr><td>2.6 – 3.5</td><td>Satisfactory</td></tr>
+          <tr><td>3.6 – 4.0</td><td>Sufficient (lowest pass)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How to find your minimum passing CGPA</h2>
+      <p>Use the lowest <strong>passing</strong> grade, not zero. Look at the grading table on your transcript or in your university's regulations. A wrong minimum changes the result a lot.</p>
+
+      <h2>Is the result official?</h2>
+      <p>No. German universities describe their own converters as a guide that is not binding, and the final conversion is decided by the university or the application service. See, for example, the <a href="https://www.tum.de/en/studies/application/grade-conversion-formula-for-grades-earned-outside-germany">TU Munich page on grade conversion</a>.</p>
+
+      <h2>Common questions</h2>
+      <h3>What if my CGPA is below the minimum passing grade?</h3>
+      <p>The formula does not apply to a failing grade, so the calculator shows no result.</p>
+      <h3>Can I use this for a 10-point or 5-point scale?</h3>
+      <p>Yes. Choose your scale or type your own maximum, then enter the minimum passing CGPA.</p>
+    </article>
+
+    <section class="disclaimer">
+      <strong>Important note</strong>
+      <p>This calculator does not certify academic equivalence. A simple proportional calculation may not match your institution's official policy. Confirm the applicable conversion with your university before official use.</p>
+    </section>
+  </main>
+
+  <footer><p style="margin:0 0 8px;line-height:2"><a href="index.html">Home</a> · <a href="cgpa-to-percentage-calculator.html">Any scale</a> · <a href="cgpa-to-percentage-pakistan.html">Pakistan</a> · <a href="cgpa-to-percentage-india.html">India</a> · <a href="german-grade-converter.html">German grade</a> · <a href="percentage-to-cgpa-calculator.html">Percentage to CGPA</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>© <span id="year"></span> CGPA Converter · Made for students</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="embed.js"></script>
+</body>
+</html>
